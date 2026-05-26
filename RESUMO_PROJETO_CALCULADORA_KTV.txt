@@ -1,0 +1,106 @@
+================================================================================
+RESUMO DO PROJETO - CALCULADORA DE KTV - NEFROCLÍNICAS
+================================================================================
+
+DESCRIÇÃO:
+Calculadora online para cálculo de Kt/V em diálise peritoneal.
+Hospedada no GitHub Pages e acessível por qualquer pessoa com o link.
+
+LINK DE ACESSO:
+https://eduardocostasilva.github.io/calculadora-ktv/
+
+================================================================================
+FÓRMULAS UTILIZADAS:
+================================================================================
+
+VOLUME DE WATSON (Volume Corporal):
+- Mulher: (0.1069 × altura) + (0.2466 × peso) - 2.097
+- Homem: 2.447 - (0.09156 × idade) + (0.1074 × altura) + (0.3362 × peso)
+
+KTV RENAL = (Volume Urina 24h × Ureia Urina 24h) ÷ Ureia Sangue ÷ Watson × 7
+
+KTV PERITONEAL = (Volume Dialisato × Ureia Dialisato) ÷ Ureia Sangue ÷ Watson × 7
+
+KTV TOTAL = KTV Renal + KTV Peritoneal
+
+META: KTV Total ≥ 1.7
+
+================================================================================
+CAMPOS DO FORMULÁRIO:
+================================================================================
+
+DADOS DO PACIENTE:
+- Nome do Paciente
+- Data do Exame
+- Sexo * (Feminino/Masculino)
+- Peso (kg) *
+- Altura (cm) *
+- Idade (anos) *
+
+DADOS DO DIALISATO:
+- Volume Total Dialisato (L) - OU preencha os 3 campos abaixo
+- Volume Infusão/Ciclo (L) △ (preencher junto)
+- Nº Ciclos △ (preencher junto)
+- UF (Ultrafiltração L) △ (preencher junto)
+- Ureia Dialisato (mg/dL) *
+
+EXAMES LABORATORIAIS:
+- Ureia Sangue (mg/dL) *
+- Volume Urina 24h (L) *
+- Ureia Urina 24h (mg/dL) *
+
+LEGENDA:
+* = obrigatório
+△ = campos que devem ser preenchidos juntos (para calcular o volume do dialisato)
+
+================================================================================
+FUNCIONALIDADES:
+================================================================================
+
+1. Validação de campos obrigatórios
+   - Mensagem de erro em vermelho se faltar dado
+   - Campos não preenchidos ficam com borda vermelha
+
+2. Cálculo automático
+   - Calcula Volume de Watson
+   - Calcula Volume do Dialisato (pelo método escolhido)
+   - Calcula KTV Renal, Peritoneal e Total
+
+3. Alerta de meta
+   - Mostra aviso se KTV Total < 1.7
+
+4. Botão Imprimir
+   - Oculta botões na impressão
+   - Formata para impressão A4
+
+5. Botão Limpar
+   - Reseta todos os campos
+
+================================================================================
+COMO ATUALIZAR NO GITHUB:
+================================================================================
+
+1. Acesse: https://github.com/eduardocostasilva/calculadora-ktv
+2. Clique em "Add file" → "Upload files"
+3. Arraste os arquivos: index.html e logo.png
+4. Clique em "Commit changes"
+5. Aguarde 2-3 minutos para atualiza
+
+================================================================================
+VERSÕES:
+================================================================================
+
+v1.0 - Versão inicial
+v1.1 - Adicionada validação de campos obrigatórios
+v1.2 - Adicionado logo e nome da Nefroclínicas
+v1.3 - Fundo claro e logo maior
+
+================================================================================
+CONTATO:
+Nefroclínicas - Clínica de Nefrologia
+================================================================================
+
+Dúvidas sobre o projeto: Eduardo Costa
+Data: 12/05/2026
+
+Alterei a validação no index.html:397-398 para permitir que Volume Urina 24h e Ureia Urina 24h aceitem o valor 0, resolvendo o bloqueio para pacientes anúricos. Antes o if (!volumeUrina) impedia o uso de 0 por ser considerado "falso" em JavaScript; agora usa volumeUrina === undefined || isNaN(volumeUrina).

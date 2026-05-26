@@ -394,8 +394,8 @@
             if (!altura) camposFaltando.push('altura');
             if (!idade) camposFaltando.push('idade');
             if (!ureiaSangue) camposFaltando.push('ureiaSangue');
-            if (!volumeUrina) camposFaltando.push('volumeUrina');
-            if (!ureia24h) camposFaltando.push('ureia24h');
+            if (volumeUrina === undefined || isNaN(volumeUrina)) camposFaltando.push('volumeUrina');
+            if (ureia24h === undefined || isNaN(ureia24h)) camposFaltando.push('ureia24h');
             if (!ureiaDialisato) camposFaltando.push('ureiaDialisato');
 
             if (!volumeDialisato && (!volumeInfusao || !numCiclos || !uf)) {
