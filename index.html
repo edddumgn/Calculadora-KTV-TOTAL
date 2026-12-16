@@ -434,7 +434,11 @@
             document.getElementById('volWatson').textContent = volWatson.toFixed(2);
             document.getElementById('volDialisato').textContent = volDialisato.toFixed(2);
             document.getElementById('ktvRenal').textContent = ktvRenal.toFixed(2);
-            document.getElementById('ktvPeritoneal').textContent = ktvPeritoneal.toFixed(2);
+            // Arredondamento correto para 1 casa decimal (0,95 → 1,0)
+            // Evita o erro do toFixed(1) que retornaria "0.9" para 0.95
+            const arredondar1casa = (valor) => Math.round((valor + 1e-9) * 10) / 10;
+
+            document.getElementById('ktvPeritoneal').textContent = arredondar1casa(ktvPeritoneal).toFixed(1);
             document.getElementById('ktvTotal').textContent = ktvTotal.toFixed(2);
 
             if (ktvTotal < 1.7) {
